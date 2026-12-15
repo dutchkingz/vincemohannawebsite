@@ -5,196 +5,292 @@ import Footer from '../../components/Footer.astro';
 import { projects } from '../../data/projects';
 
 export function getStaticPaths() {
-  return projects
-    .filter((p) => p.slug)
-    .map((p) => ({ params: { slug: p.slug } }));
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
 }
 
-const { slug } = Astro.params;
-const project = projects.find((p) => p.slug === slug)!;
+const { project } = Astro.props;
 ---
 
-<BaseLayout title={`${project.title} — Vince Mohanna`}>
+<BaseLayout
+  title={`${project.title} — Vince Mohanna`}
+  description={project.description}
+>
   <NavBar />
   <main class="project-page">
-    <div class="container">
+    <section class="project-hero">
+      <div class="container">
+        <a href="/#projects" class="back-link">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 3L5 8l5 5"/>
+          </svg>
+          Back to Projects
+        </a>
+        <h1 class="project-name">{project.title}</h1>
+        <ul class="project-tags" role="list">
+          {project.tags.map((tag: string) => (
+            <li class="tag">{tag}</li>
+          ))}
+        </ul>
+      </div>
+    </section>
 
-      <a href="/#projects" class="back-link">← Back to Projects</a>
+    <section class="project-content">
+      <div class="container">
+        <div class="content-grid">
+          <div class="content-main">
+            <div class="content-block reveal">
+              <h2>Overview</h2>
+              <p>{project.summary}</p>
+            </div>
 
-      <header class="project-header">
-        <h1 class="project-title">{project.title}</h1>
-        {project.categories && (
-          <ul class="category-list">
-            {project.categories.map((c) => <li class="category-tag">{c}</li>)}
-          </ul>
-        )}
-      </header>
+            <div class="content-block reveal">
+              <h2>Key Features</h2>
+              <ul class="features-list">
+                {project.features.map((feature: string) => (
+                  <li>{feature}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
 
-      {project.image && (
-        <div class="project-hero-image">
-          <img src={project.image} alt={project.imageAlt ?? project.title} />
+          <aside class="content-sidebar reveal">
+            <div class="sidebar-card">
+              <h3>Tech Stack</h3>
+              <ul class="tech-list">
+                {project.techStack.map((tech: string) => (
+                  <li>{tech}</li>
+                ))}
+              </ul>
+            </div>
+
+            {(project.link || project.github) && (
+              <div class="sidebar-card">
+                <h3>Links</h3>
+                <div class="sidebar-links">
+                  {project.link && (
+                    <a href={project.link} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                      Live Demo
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 13L13 1M13 1H5M13 1v8"/>
+                      </svg>
+                    </a>
+                  )}
+                  {project.github && (
+                    <a href={project.github} target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                      Source Code
+                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 13L13 1M13 1H5M13 1v8"/>
+                      </svg>
+                    </a>
+                  )}
+                </div>
+              </div>
+            )}
+          </aside>
         </div>
-      )}
-
-      {project.overview && (
-        <section class="project-section">
-          <h2>Overview</h2>
-          <p>{project.overview}</p>
-        </section>
-      )}
-
-      {project.features && project.features.length > 0 && (
-        <section class="project-section">
-          <h2>Key Features</h2>
-          <ul class="feature-list">
-            {project.features.map((f) => <li>{f}</li>)}
-          </ul>
-        </section>
-      )}
-
-      {project.techStack && project.techStack.length > 0 && (
-        <section class="project-section">
-          <h2>Tech Stack</h2>
-          <ul class="tech-list">
-            {project.techStack.map((t) => <li class="tech-tag">{t}</li>)}
-          </ul>
-        </section>
-      )}
-
-      {project.liveUrl && (
-        <section class="project-section">
-          <h2>Links</h2>
-          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-            Live Demo →
-          </a>
-        </section>
-      )}
-
-    </div>
+      </div>
+    </section>
   </main>
   <Footer />
 </BaseLayout>
 
 <style>
   .project-page {
-    padding: 4rem 0 6rem;
-    min-height: 80vh;
+    min-height: 100vh;
+  }
+
+  /* Hero */
+  .project-hero {
+    background: var(--gradient-hero);
+    color: #fff;
+    padding: 7rem 0 4rem;
   }
 
   .back-link {
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
+    color: rgba(255, 255, 255, 0.6);
     font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--color-accent);
-    margin-bottom: 2.5rem;
-    transition: gap 0.2s;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    transition: color 0.2s, gap 0.2s;
   }
 
   .back-link:hover {
+    color: var(--color-accent);
     gap: 0.6rem;
   }
 
-  .project-header {
-    margin-bottom: 2rem;
-  }
-
-  .project-title {
-    font-size: clamp(2rem, 5vw, 3.5rem);
+  .project-name {
+    font-size: clamp(2rem, 5vw, 3.25rem);
     font-weight: 800;
-    color: var(--color-text-primary);
-    margin-bottom: 1rem;
+    letter-spacing: -0.03em;
+    color: #fff;
+    margin-bottom: 1.25rem;
   }
 
-  .category-list {
+  .project-tags {
     list-style: none;
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
   }
 
-  .category-tag {
-    background-color: var(--color-accent);
-    color: var(--color-btn-text);
+  .tag {
+    background-color: rgba(201, 168, 76, 0.15);
+    border: 1px solid rgba(201, 168, 76, 0.3);
+    color: var(--color-accent);
     font-size: 0.8rem;
     font-weight: 600;
-    padding: 0.25rem 0.85rem;
+    padding: 0.3rem 0.85rem;
     border-radius: 99px;
   }
 
-  .project-hero-image {
-    border-radius: 12px;
-    overflow: hidden;
-    margin-bottom: 3rem;
-    border: 1px solid var(--color-border);
+  .tag:nth-child(2n) {
+    background-color: rgba(43, 138, 138, 0.15);
+    border-color: rgba(43, 138, 138, 0.3);
+    color: #5fd4d4;
   }
 
-  .project-hero-image img {
-    width: 100%;
-    height: auto;
-    display: block;
+  .tag:nth-child(3n) {
+    background-color: rgba(192, 96, 88, 0.15);
+    border-color: rgba(192, 96, 88, 0.3);
+    color: #e89890;
   }
 
-  .project-section {
-    margin-bottom: 3rem;
+  /* Content */
+  .project-content {
+    padding: 4rem 0 6rem;
   }
 
-  .project-section h2 {
+  .content-grid {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  .content-main {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .content-block h2 {
     font-size: 1.4rem;
     font-weight: 700;
-    color: var(--color-text-primary);
     margin-bottom: 1rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 2px solid var(--color-accent);
-    display: inline-block;
+    color: var(--color-text-primary);
+    letter-spacing: -0.01em;
   }
 
-  .project-section p {
-    font-size: 1rem;
+  .content-block p {
+    font-size: 1.05rem;
     color: var(--color-text-secondary);
-    line-height: 1.8;
-    max-width: 760px;
+    line-height: 1.85;
   }
 
-  .feature-list {
-    list-style: none;
+  .features-list {
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-    max-width: 760px;
+    padding-left: 0;
+    list-style: none;
   }
 
-  .feature-list li {
-    font-size: 0.97rem;
+  .features-list li {
+    font-size: 0.95rem;
     color: var(--color-text-secondary);
-    line-height: 1.6;
-    padding-left: 1.25rem;
+    line-height: 1.7;
+    padding-left: 1.5rem;
     position: relative;
   }
 
-  .feature-list li::before {
-    content: '→';
+  .features-list li::before {
+    content: '';
     position: absolute;
     left: 0;
-    color: var(--color-accent);
+    top: 0.55em;
+    width: 8px;
+    height: 8px;
+    background: var(--gradient-accent);
+    border-radius: 50%;
+  }
+
+  /* Sidebar */
+  .content-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: sticky;
+    top: 6rem;
+  }
+
+  .sidebar-card {
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  .sidebar-card h3 {
+    font-size: 0.9rem;
     font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--color-text-secondary);
+    margin-bottom: 1rem;
   }
 
   .tech-list {
     list-style: none;
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: column;
     gap: 0.5rem;
   }
 
-  .tech-tag {
-    background-color: var(--color-bg-card);
-    border: 1px solid var(--color-border);
-    color: var(--color-text-secondary);
-    font-size: 0.85rem;
+  .tech-list li {
+    font-size: 0.9rem;
+    color: var(--color-text-primary);
     font-weight: 500;
-    padding: 0.35rem 0.9rem;
-    border-radius: 6px;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .tech-list li:last-child {
+    border-bottom: none;
+  }
+
+  .sidebar-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .sidebar-links .btn {
+    justify-content: center;
+    font-size: 0.9rem;
+    padding: 0.7rem 1.25rem;
+  }
+
+  @media (max-width: 900px) {
+    .content-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .content-sidebar {
+      position: static;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .project-hero {
+      padding: 6rem 0 3rem;
+    }
   }
 </style>

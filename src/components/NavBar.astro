@@ -8,8 +8,8 @@ import { en } from '../i18n/en';
 <header>
   <nav class="container">
     <!-- Left: Name / Logo -->
-    <a href="/" class="nav-logo">
-      <img src="/images/vm_logo_trans.png" alt="Vince Mohanna" class="nav-logo-img" />
+    <a href="/" class="nav-name">
+      <img src="/images/vincemohanna_logo.png" alt="VM logo" class="nav-logo" />
     </a>
 
     <!-- Center: Navigation links -->
@@ -29,7 +29,11 @@ import { en } from '../i18n/en';
       <ThemeToggle />
 
       <!-- Hamburger for mobile -->
-      <button class="hamburger" id="hamburger" aria-label="Open menu">☰</button>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
     </div>
   </nav>
 
@@ -51,16 +55,41 @@ import { en } from '../i18n/en';
 
   hamburger.addEventListener('click', () => {
     const isOpen = mobileMenu.classList.toggle('open');
-    hamburger.textContent = isOpen ? '✕' : '☰';
+    hamburger.classList.toggle('active', isOpen);
   });
 
   // Close mobile menu when a link is clicked
   mobileMenu.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => {
       mobileMenu.classList.remove('open');
-      hamburger.textContent = '☰';
+      hamburger.classList.remove('active');
     });
   });
+
+  // Active nav link highlighting on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a, .mobile-menu a');
+
+  const highlightNav = () => {
+    const scrollY = window.scrollY + 100;
+    sections.forEach((section) => {
+      const el = section as HTMLElement;
+      const top = el.offsetTop;
+      const height = el.offsetHeight;
+      const id = el.getAttribute('id');
+      if (scrollY >= top && scrollY < top + height) {
+        navLinks.forEach((link) => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === `#${id}`) {
+            link.classList.add('active');
+          }
+        });
+      }
+    });
+  };
+
+  window.addEventListener('scroll', highlightNav, { passive: true });
+  highlightNav();
 </script>
 
 <style>
@@ -73,6 +102,7 @@ import { en } from '../i18n/en';
     background-repeat: repeat;
     color: var(--color-nav-text);
     box-shadow: var(--shadow-nav);
+    backdrop-filter: blur(8px);
   }
 
   nav {
@@ -83,14 +113,14 @@ import { en } from '../i18n/en';
     gap: 1rem;
   }
 
-  .nav-logo {
+  .nav-name {
     display: flex;
     align-items: center;
     flex-shrink: 0;
   }
 
-  .nav-logo-img {
-    height: 2.75rem;
+  .nav-logo {
+    height: 2.5rem;
     width: auto;
     object-fit: contain;
   }
@@ -103,15 +133,35 @@ import { en } from '../i18n/en';
   }
 
   .nav-links a {
-    color: rgba(255, 255, 255, 0.85);
-    font-size: 0.9rem;
-    font-weight: 700;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.85rem;
+    font-weight: 500;
     transition: color 0.2s;
     white-space: nowrap;
+    position: relative;
+    padding-bottom: 2px;
   }
 
-  .nav-links a:hover {
-    color: var(--color-accent);
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gradient-accent);
+    border-radius: 1px;
+    transition: width 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: #fff;
+  }
+
+  .nav-links a:hover::after,
+  .nav-links a.active::after {
+    width: 100%;
   }
 
   .nav-actions {
@@ -123,12 +173,36 @@ import { en } from '../i18n/en';
 
   .hamburger {
     display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
     background: none;
     border: none;
-    color: var(--color-nav-text);
-    font-size: 1.4rem;
     cursor: pointer;
-    padding: 0.25rem;
+    padding: 0.5rem;
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .hamburger-line {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: var(--color-nav-text);
+    border-radius: 1px;
+    transition: transform 0.25s, opacity 0.25s;
+  }
+
+  .hamburger.active .hamburger-line:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .hamburger.active .hamburger-line:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburger.active .hamburger-line:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
   }
 
   .mobile-menu {
@@ -138,23 +212,27 @@ import { en } from '../i18n/en';
     background-color: var(--color-nav-bg);
     padding: 0;
     margin: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
   }
 
   .mobile-menu.open {
     display: flex;
+    max-height: 500px;
   }
 
   .mobile-menu a {
     display: block;
-    padding: 0.85rem 1.5rem;
-    color: rgba(255, 255, 255, 0.85);
+    padding: 0.85rem 2rem;
+    color: rgba(255, 255, 255, 0.8);
     font-weight: 500;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    transition: background-color 0.2s;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    transition: background-color 0.2s, color 0.2s;
   }
 
   .mobile-menu a:hover {
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: rgba(255, 255, 255, 0.05);
     color: var(--color-accent);
   }
 
@@ -164,7 +242,7 @@ import { en } from '../i18n/en';
     }
 
     .hamburger {
-      display: block;
+      display: flex;
     }
   }
 </style>

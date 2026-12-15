@@ -5,10 +5,13 @@ const year = new Date().getFullYear();
 
 <footer>
   <div class="container footer-inner">
-    <p>
-      © {year} Vince Mohanna —
-      <span data-i18n="footer.rights">All rights reserved.</span>
-    </p>
+    <div class="footer-left">
+      <img src="/images/vincemohanna_logo.png" alt="VM logo" class="footer-logo" />
+      <p>
+        © {year} Vince Mohanna —
+        <span data-i18n="footer.rights">All rights reserved.</span>
+      </p>
+    </div>
     <div class="footer-links">
       <a
         href="https://www.linkedin.com/in/vincent-mohanna-6813425"
@@ -33,9 +36,9 @@ const year = new Date().getFullYear();
 <style>
   footer {
     background-color: var(--color-nav-bg);
-    color: rgba(255, 255, 255, 0.7);
-    padding: 1.75rem 0;
-    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.6);
+    padding: 2rem 0;
+    font-size: 0.875rem;
   }
 
   .footer-inner {
@@ -46,13 +49,26 @@ const year = new Date().getFullYear();
     flex-wrap: wrap;
   }
 
+  .footer-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .footer-logo {
+    height: 1.75rem;
+    width: auto;
+    object-fit: contain;
+  }
+
   .footer-links {
     display: flex;
     gap: 1.5rem;
   }
 
   .footer-links a {
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(255, 255, 255, 0.6);
+    font-weight: 500;
     transition: color 0.2s;
   }
 

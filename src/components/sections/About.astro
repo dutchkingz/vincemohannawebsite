@@ -5,8 +5,8 @@ import { en } from '../../i18n/en';
 
 <section id="about">
   <div class="container">
-    <h2 class="section-heading" data-i18n="about.heading">{en.about.heading}</h2>
-    <div class="about-body">
+    <h2 class="section-heading reveal" data-i18n="about.heading">{en.about.heading}</h2>
+    <div class="about-body reveal">
       <p data-i18n="about.bio_1">
         {en.about.bio_1}
       </p>
@@ -27,12 +27,19 @@ import { en } from '../../i18n/en';
     max-width: 720px;
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 1.5rem;
   }
 
   .about-body p {
     font-size: 1.05rem;
     color: var(--color-text-secondary);
-    line-height: 1.8;
+    line-height: 1.85;
+  }
+
+  .about-body p:first-child {
+    font-size: 1.15rem;
+    color: var(--color-text-primary);
+    font-weight: 500;
+    line-height: 1.75;
   }
 </style>

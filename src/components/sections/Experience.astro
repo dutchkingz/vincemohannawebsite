@@ -5,8 +5,8 @@ import { roles } from '../../data/experience';
 
 <section id="experience">
   <div class="container">
-    <h2 class="section-heading" data-i18n="experience.heading">Experience</h2>
-    <ol class="timeline" role="list">
+    <h2 class="section-heading reveal" data-i18n="experience.heading">Experience</h2>
+    <ol class="timeline stagger" role="list">
       {
         roles.map((role) => (
           <li class="timeline-item">
@@ -47,7 +47,7 @@ import { roles } from '../../data/experience';
   .timeline {
     list-style: none;
     position: relative;
-    padding-left: 2rem;
+    padding-left: 2.5rem;
   }
 
   .timeline::before {
@@ -57,7 +57,8 @@ import { roles } from '../../data/experience';
     top: 0;
     bottom: 0;
     width: 2px;
-    background-color: var(--color-timeline-line);
+    background: linear-gradient(to bottom, var(--color-accent), var(--color-teal), var(--color-timeline-line));
+    border-radius: 1px;
   }
 
   .timeline-item {
@@ -71,7 +72,7 @@ import { roles } from '../../data/experience';
 
   .timeline-dot {
     position: absolute;
-    left: -2rem;
+    left: -2.5rem;
     top: 4px;
     width: 16px;
     height: 16px;
@@ -79,14 +80,26 @@ import { roles } from '../../data/experience';
     border-radius: 50%;
     border: 3px solid var(--color-bg);
     box-shadow: 0 0 0 2px var(--color-accent);
+    transition: transform 0.2s;
+  }
+
+  .timeline-item:hover .timeline-dot {
+    transform: scale(1.2);
   }
 
   .timeline-body {
     background-color: var(--color-bg-card);
     border: 1px solid var(--color-border);
-    border-radius: 10px;
-    padding: 1.25rem 1.5rem;
+    border-radius: 12px;
+    padding: 1.5rem 1.75rem;
     box-shadow: var(--shadow-card);
+    transition: box-shadow 0.3s, border-color 0.3s, transform 0.3s;
+  }
+
+  .timeline-item:hover .timeline-body {
+    box-shadow: var(--shadow-card-hover);
+    border-color: var(--color-border-hover);
+    transform: translateX(4px);
   }
 
   .timeline-header {
@@ -102,7 +115,7 @@ import { roles } from '../../data/experience';
     font-size: 1.05rem;
     font-weight: 700;
     color: var(--color-text-primary);
-    margin-bottom: 0.15rem;
+    margin-bottom: 0.2rem;
   }
 
   .timeline-company {
@@ -126,12 +139,13 @@ import { roles } from '../../data/experience';
   .timeline-location {
     font-size: 0.8rem;
     color: var(--color-text-secondary);
+    opacity: 0.8;
   }
 
   .timeline-bullets {
-    font-size: 0.95rem;
-    color: var(--color-text-primary);
-    line-height: 1.7;
+    font-size: 0.92rem;
+    color: var(--color-text-secondary);
+    line-height: 1.75;
     padding-left: 1.25rem;
     margin: 0;
     list-style-type: disc;
@@ -156,6 +170,10 @@ import { roles } from '../../data/experience';
 
     .timeline-meta {
       text-align: left;
+    }
+
+    .timeline-item:hover .timeline-body {
+      transform: none;
     }
   }
 </style>

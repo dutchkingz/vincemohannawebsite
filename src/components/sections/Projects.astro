@@ -5,44 +5,31 @@ import { projects } from '../../data/projects';
 
 <section id="projects">
   <div class="container">
-    <h2 class="section-heading" data-i18n="projects.heading">
+    <h2 class="section-heading reveal" data-i18n="projects.heading">
       Projects & Research
     </h2>
-    <ul class="projects-grid" role="list">
+    <ul class="projects-grid stagger" role="list">
       {
         projects.map((project) => (
           <li class="project-card">
-            {project.image && (
-              <div class="card-image-wrap">
-                <img src={project.image} alt={project.imageAlt ?? project.title} class="card-image" />
+            <a href={`/projects/${project.slug}`} class="card-link">
+              <div class="card-accent"></div>
+              <div class="card-content">
+                <h3 class="project-title">{project.title}</h3>
+                <p class="project-desc">{project.description}</p>
+                <ul class="project-tags" role="list">
+                  {project.tags.map((tag) => (
+                    <li class="tag">{tag}</li>
+                  ))}
+                </ul>
               </div>
-            )}
-            <div class="card-content">
-              <h3 class="project-title">{project.title}</h3>
-              <p class="project-desc">{project.description}</p>
-              <ul class="project-tags" role="list">
-                {project.tags.map((tag) => (
-                  <li class="tag">{tag}</li>
-                ))}
-              </ul>
-            </div>
-            <div class="project-links">
-              {project.slug && (
-                <a href={`/projects/${project.slug}`} class="project-link">
-                  Learn More →
-                </a>
-              )}
-              {project.link && (
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="project-link project-link-external"
-                >
-                  <span data-i18n="projects.view_link">Live Demo</span> ↗
-                </a>
-              )}
-            </div>
+              <span class="project-link">
+                <span data-i18n="projects.view_link">View Project</span>
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 7h12M9 3l4 4-4 4"/>
+                </svg>
+              </span>
+            </a>
           </li>
         ))
       }
@@ -54,26 +41,56 @@ import { projects } from '../../data/projects';
   .projects-grid {
     list-style: none;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
     gap: 1.5rem;
   }
 
   .project-card {
-    background-color: var(--color-bg-card);
-    border: 1px solid var(--color-border);
-    border-radius: 10px;
-    padding: 1.5rem;
-    box-shadow: var(--shadow-card);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 1rem;
-    transition: box-shadow 0.2s, transform 0.2s;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: box-shadow 0.3s, transform 0.3s;
   }
 
   .project-card:hover {
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
-    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-4px);
+  }
+
+  .card-link {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    background-color: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    box-shadow: var(--shadow-card);
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .card-link:hover {
+    border-color: var(--color-border-hover);
+  }
+
+  .card-accent {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-accent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .project-card:hover .card-accent {
+    opacity: 1;
   }
 
   .card-image-wrap {
@@ -100,17 +117,17 @@ import { projects } from '../../data/projects';
   }
 
   .project-title {
-    font-size: 1.05rem;
+    font-size: 1.2rem;
     font-weight: 700;
-    margin-bottom: 0.6rem;
+    margin-bottom: 0.75rem;
     color: var(--color-text-primary);
   }
 
   .project-desc {
     font-size: 0.92rem;
     color: var(--color-text-secondary);
-    line-height: 1.65;
-    margin-bottom: 1rem;
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
   }
 
   .project-tags {
@@ -121,13 +138,24 @@ import { projects } from '../../data/projects';
   }
 
   .tag {
-    background-color: var(--color-bg-secondary);
+    background-color: var(--color-accent-subtle);
     border: 1px solid var(--color-border);
-    color: var(--color-text-secondary);
+    color: var(--color-accent);
     font-size: 0.75rem;
-    font-weight: 500;
-    padding: 0.2rem 0.65rem;
+    font-weight: 600;
+    padding: 0.25rem 0.7rem;
     border-radius: 99px;
+    transition: background-color 0.2s;
+  }
+
+  .tag:nth-child(2n) {
+    background-color: var(--color-teal-subtle);
+    color: var(--color-teal);
+  }
+
+  .tag:nth-child(3n) {
+    background-color: var(--color-coral-subtle);
+    color: var(--color-coral);
   }
 
   .project-links {
@@ -142,12 +170,12 @@ import { projects } from '../../data/projects';
     color: var(--color-accent);
     display: inline-flex;
     align-items: center;
-    gap: 0.3rem;
-    transition: gap 0.2s;
+    gap: 0.4rem;
+    transition: gap 0.25s;
   }
 
-  .project-link:hover {
-    gap: 0.5rem;
+  .project-card:hover .project-link {
+    gap: 0.6rem;
   }
 
   .project-link-external {

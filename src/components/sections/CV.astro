@@ -4,7 +4,7 @@ import { en } from '../../i18n/en';
 ---
 
 <section id="cv">
-  <div class="container cv-inner">
+  <div class="container cv-inner reveal">
     <h2 class="section-heading" data-i18n="cv.heading">{en.cv.heading}</h2>
     <p class="cv-description" data-i18n="cv.description">
       {en.cv.description}
@@ -14,8 +14,10 @@ import { en } from '../../i18n/en';
       download="Vince_Mohanna_CV.pdf"
       class="btn btn-primary cv-btn"
     >
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 2v10M5 9l4 4 4-4M3 15h12"/>
+      </svg>
       <span data-i18n="cv.download">Download CV</span>
-      ↓
     </a>
   </div>
 </section>
@@ -37,7 +39,8 @@ import { en } from '../../i18n/en';
   }
 
   .cv-btn {
-    font-size: 1.05rem;
+    font-size: 1rem;
     padding: 0.9rem 2.25rem;
+    gap: 0.6rem;
   }
 </style>
